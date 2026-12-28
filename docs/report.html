@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TasteReach: how it works</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;width:794px;height:1122px;padding:26px 30px 0;color:#1a2138;font:12px/1.38 "Helvetica Neue",Arial,sans-serif;background:#fff}
+h1{font-size:23px;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:14px;margin:0 0 4px;color:#b92c12}
+p{margin:0}
+#d{position:relative;height:712px;margin:10px 0 8px}
+#d svg{position:absolute;inset:0;width:734px;height:712px;overflow:visible}
+#d svg text{font:10.5px "Helvetica Neue",Arial,sans-serif;fill:#1a2138}
+.b{position:absolute;border:1.5px solid #1a2138;border-radius:7px;background:#fff;text-align:center;font-size:11px;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.b b{font-size:12.5px}
+.agent{background:#ffe9e1;border:2px solid #d6371a}
+.col{position:absolute;width:226px;top:216px;height:444px;border:1.2px solid #9aa4bb;border-radius:8px;background:#f5f6fa;padding:7px;display:flex;flex-direction:column;gap:7px}
+.t{flex:1 1 auto;background:#fff;border:1px solid #d5daE6;border-radius:6px;padding:6px 7px}
+.t h3{margin:0 0 3px;font:700 12px Menlo,monospace;letter-spacing:-.03em}
+table{width:100%;border-collapse:collapse}
+.t table{font-size:10.9px;line-height:1.25}
+.t th{text-align:left;font-weight:700;padding:2px 3px 2px 0;border-bottom:1px solid #1a2138}
+.t td{padding:2.5px 3px 2.5px 0;border-bottom:1px solid #e3e7ef}
+.t .r{text-align:right}
+.pick td{font-weight:700;color:#b92c12}
+.t small{display:block;font-size:10.2px;color:#555f78;margin-top:3px}
+.t p{margin-top:5px;font-size:11.6px;line-height:1.34}
+.two{display:grid;grid-template-columns:1.22fr 1fr;gap:0 26px;margin-top:11px}
+.q td{padding:3px 8px 3px 0;border-bottom:1px solid #dfe3ec;vertical-align:top;font-size:11.5px;line-height:1.34}
+.q td:first-child{font-weight:700;width:88px}
+.n{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #d5dae6;border-radius:7px;margin-top:9px}
+.n div{padding:6px 12px;border-left:1px solid #d5dae6} .n div:first-child{border:0}
+.n b{display:block;font-size:18px;line-height:1.15}
+.n span{font-size:11px;color:#434d66}
+</style></head><body>
+<h1>TasteReach: how it turns a slow day into orders</h1>
+<p>A merchant describes a problem in plain words. Three AI agents work out who to reach, what to offer and when, and return one campaign to approve. The example is Ramen House, using synthetic customer data.</p>
+<div id="d">
+<svg viewBox="0 0 734 712" role="img" aria-label="The merchant sends a request to the Manager agent. Manager, Audience and Offer agents share results and use six tools that read customer data. An approved campaign is saved.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a2138"/></marker></defs>
+<g fill="none" stroke="#1a2138" stroke-width="1.4" marker-end="url(#a)">
+<path d="M226 22H478"/><path d="M36 44V76"/><path d="M128 76V46"/><path d="M706 22H724V691H708"/>
+<g marker-start="url(#a)"><path d="M56 130V154"/><path d="M296 130V154"/><path d="M536 130V154"/>
+<path d="M170 130V214"/><path d="M410 130V214"/><path d="M650 130V214"/><path d="M353 662V674"/></g>
+<path d="M113 676V662"/><path d="M593 676V662"/></g>
+<text x="352" y="16" text-anchor="middle">approves the campaign card</text>
+<text x="43" y="64">request</text><text x="135" y="64">campaign card</text>
+<text x="176" y="207">uses tools</text><text x="416" y="207">uses tools</text><text x="656" y="207">uses tools</text>
+</svg>
+<div class="b" style="left:0;top:0;width:226px;height:44px"><b>Merchant</b>"Tuesdays are slow. Get me more orders."</div>
+<div class="b" style="left:480px;top:0;width:226px;height:44px"><b>App</b>saves the campaign once approved</div>
+<div class="b agent" style="left:0;top:78px;width:226px;height:52px"><b>Manager agent</b>understands the request, writes the reason</div>
+<div class="b agent" style="left:240px;top:78px;width:226px;height:52px"><b>Audience agent</b>decides who to reach</div>
+<div class="b agent" style="left:480px;top:78px;width:226px;height:52px"><b>Offer agent</b>decides the product and discount</div>
+<div class="b" style="left:0;top:156px;width:160px;height:36px;border-style:dashed;border-right:0;border-radius:7px 0 0 7px"><b>Shared state</b></div>
+<div class="b" style="left:180px;top:156px;width:220px;height:36px;border-style:dashed;border-width:1.5px 0;border-radius:0">each agent adds its result here</div>
+<div class="b" style="left:420px;top:156px;width:220px;height:36px;border-style:dashed;border-width:1.5px 0;border-radius:0">and the next agent picks it up</div>
+<div class="b" style="left:660px;top:156px;width:46px;height:36px;border-style:dashed;border-left:0;border-radius:0 7px 7px 0"></div>
+
+<div class="col" style="left:0">
+<div class="t"><h3>1. get_merchant_profile</h3><table><tr><th>Day</th><th class="r">Orders in 90 days</th></tr>
+<tr class="pick"><td>Tuesday</td><td class="r">133</td></tr><tr><td>Wednesday</td><td class="r">281</td></tr><tr><td>Monday</td><td class="r">289</td></tr></table>
+<small>3 of 7 days. Also: open 11:00-22:00, maximum discount 25%, minimum margin 40%</small>
+<p><b>Manager:</b> Tuesday really is the slowest day, so plan for Tuesday within these limits.</p></div>
+<div class="t"><h3>6. request_approval</h3><table><tr><th>Offer</th><th>When</th><th class="r">People</th></tr>
+<tr class="pick"><td>15% off Spicy Ramen</td><td style="white-space:nowrap">Tue, Dec 29<br>5-8 pm</td><td class="r">400</td></tr></table>
+<p><b>Manager:</b> show the card and wait. The merchant can approve, edit or reject. Nothing is saved before approval.</p></div>
+</div>
+<div class="col" style="left:240px">
+<div class="t"><h3>3. find_users_by_taste</h3><table><tr><th>Taste</th><th class="r">People</th><th class="r">Most active</th></tr>
+<tr class="pick"><td>Spicy</td><td class="r">1,182</td><td class="r">5-8 pm</td></tr></table>
+<small>Other groups nearby: comfort 857, healthy 519</small>
+<p><b>Audience:</b> spicy food has the most fans nearby and is on the menu, so target them from 5 to 8 pm.</p></div>
+<div class="t"><h3>4. rank_users</h3><table><tr><th>Group</th><th class="r">Matched</th><th class="r">Selected</th></tr>
+<tr class="pick"><td>Spicy fans</td><td class="r">1,182</td><td class="r">400</td></tr></table>
+<p><b>Audience:</b> keep the 400 with the strongest recent interest. Agents see group totals only, never individual customers.</p></div>
+</div>
+<div class="col" style="left:480px">
+<div class="t"><h3>2. get_menu</h3><table><tr><th>Product</th><th class="r">Price</th><th class="r">Cost</th><th class="r">Taste</th></tr>
+<tr class="pick"><td>Spicy Ramen</td><td class="r">$16.00</td><td class="r">$6.00</td><td class="r">spicy</td></tr><tr><td>Fire Miso Ramen</td><td class="r">$17.00</td><td class="r">$7.00</td><td class="r">spicy</td></tr><tr><td>Garlic Dumplings</td><td class="r">$9.00</td><td class="r">$3.50</td><td class="r">spicy</td></tr></table>
+<small>3 of 7 products, some names shortened. Fire Miso is also tagged comfort</small>
+<p><b>Offer:</b> promote Spicy Ramen. It fits the taste and earns the most per order once discounted.</p></div>
+<div class="t"><h3>5. simulate_offer</h3><table><tr><th>Discount</th><th class="r">Price</th><th class="r">Orders</th><th class="r">Profit</th></tr>
+<tr><td>10%</td><td class="r">$14.40</td><td class="r">16</td><td class="r">$111.36</td></tr><tr class="pick"><td>15%</td><td class="r">$13.60</td><td class="r">24</td><td class="r">$149.76</td></tr><tr><td>20%</td><td class="r">$12.80</td><td class="r">26</td><td class="r">$143.52</td></tr></table>
+<small>3 of 5 discounts tested</small>
+<p><b>Offer:</b> choose 15%. A bigger discount brings more orders but less profit.</p></div>
+</div>
+<div class="b" style="left:0;top:676px;width:706px;height:32px"><span><b>Business data</b>&ensp; 5,000 customers, 40 products, 101,627 clicks and orders, saved audiences and campaigns</span></div>
+</div>
+
+<h2>What Ramen House gets from this campaign (forecast)</h2>
+<div class="n" style="margin-top:0"><div><b>400</b><span>people reached</span></div><div><b>about 24</b><span>orders on a slow Tuesday</span></div><div><b>$149.76</b><span>profit after commission</span></div><div><b>$32.64</b><span>TasteReach commission (10%)</span></div></div>
+
+<div class="two"><div>
+<h2>How each decision is made</h2>
+<table class="q">
+<tr><td>Who to reach</td><td>People nearby who agreed to offers and clicked or ordered that taste at least twice in 60 days. Recent orders count most.</td></tr>
+<tr><td>When to send</td><td>The slowest day, in the hours when that group is most active and the store is open.</td></tr>
+<tr><td>What to offer</td><td>The discount with the highest profit after commission, within the merchant's own limits.</td></tr>
+</table></div><div>
+<h2>Why target instead of sending to everyone</h2>
+<p>In simulation, the same offer brought <b>27 orders</b> from our 400 people and <b>17</b> from 400 random people. 97% of ours truly like spicy food, against 52% at random.</p>
+<h2 style="margin-top:8px">Still to prove</h2>
+<p>Order rates are assumptions, and the agents have not yet run on the live AI models. A pilot with a control group is needed to show real sales.</p>
+</div></div>
+</body></html>

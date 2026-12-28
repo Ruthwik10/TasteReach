@@ -1,0 +1,7 @@
+pandas
+pydantic>=2
+langgraph
+langchain-nvidia-ai-endpoints
+python-dotenv
+streamlit
+pytest

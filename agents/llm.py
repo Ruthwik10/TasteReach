@@ -59,13 +59,13 @@ def _wait_for_slot() -> None:
 
 
 def invoke(model, messages: list) -> AIMessage:
-    """One call, waiting and retrying when the endpoint says we are too fast."""
+    """One call, waiting and retrying when the endpoint is too busy or briefly down."""
     for wait in [*config.LLM_RETRY_WAITS, None]:
         _wait_for_slot()
         try:
             return model.invoke(messages)
         except Exception as e:
-            if not re.search(r"\b429\b|too many requests", str(e), re.I):
+            if not re.search(r"\b(429|502|503|504)\b|too many requests", str(e), re.I):
                 raise LLMError(UNAVAILABLE) from e
             if wait is None:
                 raise LLMError(BUSY) from e

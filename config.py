@@ -53,6 +53,6 @@ CONTROL_GROUP_NOTE = (
 LLM_REQUESTS_PER_MINUTE = 36  # the free endpoint allows 40
 LLM_RETRY_WAITS = [5, 15, 30]  # seconds to wait after each "too many requests" error
 LLM_TIMEOUT_SECONDS = 60
-MAX_TOKENS = {"manager": 1024, "worker": 1024}
+MAX_TOKENS = {"manager": 4096, "worker": 4096}  # these models think first, and that counts too
 MAX_TOOL_CALLS = 3   # per agent per turn
 MAX_AGENT_STEPS = 8  # per request

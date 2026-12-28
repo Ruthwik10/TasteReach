@@ -195,8 +195,8 @@ def build_graph(models: Models):
                                               state["menu"], discounts)
             result = models.tool_call("worker", messages, tools.llm_tools(merchant_id)["simulate_offer"], run)
         tested = ", ".join(f"{r.discount_pct:g}%" for r in result.rows)
-        return {"offer": result}, (f"tested {tested} off {result.product}; "
-                                   f"{result.best.discount_pct:g}% earns the most of these"), (
+        best = f"; {result.best.discount_pct:g}% earns the most of these" if len(result.rows) > 1 else ""
+        return {"offer": result}, f"tested {tested} off {result.product}{best}", (
             "answer" if task.goal == "check_discount" else "present")
 
     def present(state):

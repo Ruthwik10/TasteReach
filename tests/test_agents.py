@@ -211,3 +211,19 @@ def test_price_edit_changes_the_next_forecast(session):
         db.update_product(conn, "m_ramen", "p_ramen_1", "Spicy Ramen", 18, 6)
     after = session.send("Make it 20% instead").draft
     assert after.expected_net_profit != 143.52 and after.expected_net_profit > before.expected_net_profit
+
+
+def test_a_short_server_error_is_retried(monkeypatch):
+    monkeypatch.setattr(llm.time, "sleep", lambda seconds: None)
+
+    class Flaky:
+        calls = 0
+
+        def invoke(self, messages):
+            self.calls += 1
+            if self.calls == 1:
+                raise Exception("[502] Bad Gateway")
+            return "answer"
+
+    model = Flaky()
+    assert llm.invoke(model, []) == "answer" and model.calls == 2

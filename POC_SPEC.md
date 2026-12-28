@@ -66,7 +66,7 @@ These prices are placeholders. Keep them in config.
 ```
 NVIDIA_API_KEY=
 NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
-MANAGER_MODEL=nvidia/nemotron-3-ultra-550b-a55b
+MANAGER_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b
 WORKER_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 ```
 

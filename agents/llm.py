@@ -16,8 +16,6 @@ from pydantic import BaseModel, ValidationError
 
 import config
 
-load_dotenv(config.ROOT / ".env")
-
 NOT_CONNECTED = "Your marketing team is not connected yet. You can still build a campaign in Create campaign."
 BUSY = "Our marketing team is busy right now. Please try again in a minute."
 UNAVAILABLE = "Our marketing team is not available right now. Please try again, or use Create campaign instead."
@@ -30,6 +28,7 @@ class LLMError(Exception):
 
 def make_model(role: str):
     """role is "manager" or "worker"."""
+    load_dotenv(config.ROOT / ".env", override=True)  # read each time, so a new key works without a restart
     if not os.getenv("NVIDIA_API_KEY"):
         logging.warning("NVIDIA_API_KEY is missing. Add it to the .env file.")  # terminal only
         raise LLMError(NOT_CONNECTED)
